@@ -47,7 +47,7 @@ const socialLinks = [
           </li>
           <li>
             <a href="mailto:branaprintingandpackaging@gmail.com" class="transition-colors hover:text-white">
-              branaprintingandpackaging@gmail.com
+              Email
             </a>
           </li>
           <li>Addis Ababa, Ethiopia</li>
