@@ -8,6 +8,7 @@ const {
   subtotal,
   increaseQuantity,
   decreaseQuantity,
+  setQuantity,
   removeFromCart,
   clearCart
 } = useCart()
@@ -55,6 +56,17 @@ const validateCustomer = () => {
 
   fieldErrors.value = errors
   return Object.keys(errors).length === 0
+}
+
+const updateQuantity = (id: number, event: Event) => {
+  const input = event.target as HTMLInputElement
+  const quantity = Number.parseInt(input.value, 10)
+  if (Number.isInteger(quantity) && quantity >= 1) {
+    setQuantity(id, quantity)
+  } else {
+    const line = lines.value.find((l) => l.product.id === id)
+    input.value = String(line?.quantity ?? 1)
+  }
 }
 
 const submitOrder = async () => {
@@ -212,9 +224,17 @@ const submitOrder = async () => {
                     <path stroke-linecap="round" d="M5 12h14" />
                   </svg>
                 </button>
-                <span class="w-10 text-center text-sm font-semibold text-brand-dark" aria-live="polite">
-                  {{ line.quantity }}
-                </span>
+                <input
+                  type="number"
+                  min="1"
+                  step="1"
+                  inputmode="numeric"
+                  :value="line.quantity"
+                  :aria-label="`Quantity of ${line.product.name}`"
+                  class="w-12 bg-transparent text-center text-sm font-semibold text-brand-dark focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                  @change="updateQuantity(line.product.id, $event)"
+                  @keydown.enter="($event.target as HTMLInputElement).blur()"
+                >
                 <button
                   type="button"
                   class="flex h-9 w-9 items-center justify-center rounded-r-full text-brand-brown transition-colors hover:bg-cream-beige"
