@@ -140,6 +140,7 @@ export const useCart = () => {
 
   return {
     items,
+    hydrated,
     lines,
     totalQuantity,
     subtotal,

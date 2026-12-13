@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { useCart } from '~/composables/useCart'
 
 const {
+  hydrated,
   lines,
   totalQuantity,
   subtotal,
@@ -139,9 +140,43 @@ const submitOrder = async () => {
       </div>
     </div>
 
+    <!-- Loading skeleton while cart hydrates from localStorage -->
+    <div v-if="!hydrated" class="mt-10 grid gap-8 lg:grid-cols-3" aria-hidden="true">
+      <div class="space-y-4 lg:col-span-2">
+        <div
+          v-for="n in 2"
+          :key="n"
+          class="flex gap-4 rounded-2xl border border-brand-brown/10 bg-white p-4 shadow-card sm:gap-6 sm:p-5"
+        >
+          <div class="h-24 w-24 shrink-0 animate-pulse rounded-xl bg-cream-beige sm:h-28 sm:w-28" />
+          <div class="flex flex-1 flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="h-5 w-2/3 animate-pulse rounded-full bg-cream-beige" />
+              <div class="h-3 w-1/3 animate-pulse rounded-full bg-cream-beige" />
+              <div class="h-4 w-1/4 animate-pulse rounded-full bg-cream-beige" />
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="h-9 w-32 animate-pulse rounded-full bg-cream-beige" />
+              <div class="h-5 w-20 animate-pulse rounded-full bg-cream-beige" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="space-y-6">
+        <div class="rounded-2xl border border-brand-brown/10 bg-white p-6 shadow-card">
+          <div class="h-6 w-32 animate-pulse rounded-full bg-cream-beige" />
+          <div class="mt-5 space-y-3">
+            <div class="h-4 w-full animate-pulse rounded-full bg-cream-beige" />
+            <div class="h-4 w-full animate-pulse rounded-full bg-cream-beige" />
+            <div class="h-5 w-full animate-pulse rounded-full bg-cream-beige" />
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Empty state -->
     <div
-      v-if="lines.length === 0"
+      v-else-if="lines.length === 0"
       class="mt-12 rounded-3xl border border-dashed border-brand-brown/20 bg-white/60 px-6 py-20 text-center"
     >
       <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-cream-beige text-brand-brown">
@@ -162,7 +197,7 @@ const submitOrder = async () => {
       </NuxtLink>
     </div>
 
-    <div v-else class="mt-10 grid gap-8 lg:grid-cols-3">
+    <div v-else class="mt-10 grid gap-8 lg:grid-cols-3" aria-label="Cart contents">
       <!-- Cart items -->
       <ul class="space-y-4 lg:col-span-2" aria-label="Cart items">
         <li
