@@ -40,8 +40,16 @@ const socialLinks = [
       <div>
         <p class="text-sm font-semibold uppercase tracking-wider text-cream/60">Contact</p>
         <ul class="mt-4 space-y-2.5 text-sm text-cream/80">
-          <li>+251 931 197 127</li>
-          <li>branaprintingandpackaging@gmail.com</li>
+          <li>
+            <a href="tel:+251931197127" class="transition-colors hover:text-white">
+              +251 931 197 127
+            </a>
+          </li>
+          <li>
+            <a href="mailto:branaprintingandpackaging@gmail.com" class="transition-colors hover:text-white">
+              branaprintingandpackaging@gmail.com
+            </a>
+          </li>
           <li>Addis Ababa, Ethiopia</li>
         </ul>
       </div>
