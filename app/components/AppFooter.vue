@@ -7,13 +7,19 @@ const navLinks = [
   { label: 'About', to: '/#why-us' },
   { label: 'Contact', to: '/#contact' }
 ]
+
+// Paste your real profile URLs here.
+const socialLinks = [
+  { label: 'Telegram', href: 'https://t.me/Branaprinthingandpackaging' },
+  { label: 'TikTok', href: 'https://tiktok.com/@brana538' }
+]
 </script>
 
 <template>
   <footer id="contact" class="bg-brand-dark text-cream">
     <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
       <div>
-        <p class="font-serif text-xl font-semibold">The Paper Bag Co.</p>
+        <p class="font-serif text-xl font-semibold">Brana Printing and Packaging</p>
         <p class="mt-3 text-sm leading-relaxed text-cream/70">
           Eco-friendly paper bags, thoughtfully made for businesses that care about
           packaging and the planet.
@@ -34,8 +40,8 @@ const navLinks = [
       <div>
         <p class="text-sm font-semibold uppercase tracking-wider text-cream/60">Contact</p>
         <ul class="mt-4 space-y-2.5 text-sm text-cream/80">
-          <li>+251 9XX XXX XXX</li>
-          <li>hello@example.com</li>
+          <li>+251 931 197 127</li>
+          <li>branaprintingandpackaging@gmail.com</li>
           <li>Addis Ababa, Ethiopia</li>
         </ul>
       </div>
@@ -44,13 +50,15 @@ const navLinks = [
         <p class="text-sm font-semibold uppercase tracking-wider text-cream/60">Follow us</p>
         <div class="mt-4 flex gap-3">
           <a
-            v-for="social in ['Instagram', 'Facebook', 'Telegram']"
-            :key="social"
-            href="#"
+            v-for="social in socialLinks"
+            :key="social.label"
+            :href="social.href"
+            target="_blank"
+            rel="noopener noreferrer"
             class="rounded-full border border-cream/25 px-4 py-1.5 text-sm text-cream/80 transition-colors hover:border-cream/60 hover:text-white"
-            :aria-label="social"
+            :aria-label="social.label"
           >
-            {{ social }}
+            {{ social.label }}
           </a>
         </div>
       </div>
@@ -58,8 +66,7 @@ const navLinks = [
 
     <div class="border-t border-cream/15">
       <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-cream/60 sm:flex-row sm:px-6 lg:px-8">
-        <p>&copy; {{ year }} The Paper Bag Co. All rights reserved.</p>
-        <p>Sample storefront — placeholder content.</p>
+        <p>&copy; {{ year }} Brana Printing and Packaging. All rights reserved.</p>
       </div>
     </div>
   </footer>

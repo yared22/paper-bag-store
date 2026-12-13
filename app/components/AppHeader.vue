@@ -29,15 +29,12 @@ watch(() => route.fullPath, () => {
   <header class="sticky top-0 z-50 border-b border-brand-brown/10 bg-cream/90 backdrop-blur">
     <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
       <NuxtLink to="/" class="flex items-center gap-2">
-        <span
-          class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-brown text-cream"
-          aria-hidden="true"
+        <img
+          src="/brana-logo-circle.svg"
+          alt="Brana Printing and Packaging"
+          class="h-10 w-10 rounded-full"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 0 0-8 0v4M5 9h14l1 12H4L5 9Z" />
-          </svg>
-        </span>
-        <span class="font-serif text-xl font-semibold text-brand-dark">The Paper Bag Co.</span>
+        <span class="font-serif text-xl font-semibold text-brand-dark">Brana</span>
       </NuxtLink>
 
       <nav class="hidden items-center gap-8 md:flex" aria-label="Primary">
