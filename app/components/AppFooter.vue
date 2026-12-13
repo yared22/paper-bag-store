@@ -10,9 +10,8 @@ const navLinks = [
 
 // Paste your real profile URLs here.
 const socialLinks = [
-  { label: 'Instagram', href: 'https://instagram.com/branaprintingandpackaging' },
-  { label: 'TikTok', href: 'https://tiktok.com/@brana538' },
-  { label: 'Telegram', href: 'https://t.me/Branaprinthingandpackaging' }
+  { label: 'Telegram', href: 'https://t.me/Branaprinthingandpackaging' },
+  { label: 'TikTok', href: 'https://tiktok.com/@brana538' }
 ]
 </script>
 
