@@ -37,7 +37,7 @@ watch(() => route.fullPath, () => {
             <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 0 0-8 0v4M5 9h14l1 12H4L5 9Z" />
           </svg>
         </span>
-        <span class="font-serif text-xl font-semibold text-brand-dark">The Paper Bag Co.</span>
+        <span class="font-serif text-xl font-semibold text-brand-dark">Brana</span>
       </NuxtLink>
 
       <nav class="hidden items-center gap-8 md:flex" aria-label="Primary">

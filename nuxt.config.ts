@@ -4,15 +4,8 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
 
   modules: [
-    '@nuxtjs/tailwindcss',
-    '@netlify/nuxt'
+    '@nuxtjs/tailwindcss'
   ],
-
-  // Nitro server routes are deployed as Netlify Functions;
-  // edge functions (Deno) are not needed for this project.
-  netlify: {
-    edgeFunctions: { enabled: false }
-  },
 
   tailwindcss: {
     // Point at the Tailwind entry stylesheet inside the Nuxt 4 app dir.
