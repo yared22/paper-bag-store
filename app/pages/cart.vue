@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useCart } from '~/composables/useCart'
+import { usePageSeo } from '~/composables/usePageSeo';
 
 const {
   hydrated,
@@ -13,6 +14,14 @@ const {
   removeFromCart,
   clearCart
 } = useCart()
+
+usePageSeo({
+  title: 'Shopping Cart | Brana Printing and Packaging',
+  description:
+    'Review the paper bags and food packaging products in your cart and send your order details to Brana Printing and Packaging in Addis Ababa, Ethiopia.',
+  path: '/cart',
+  noIndex: true
+})
 
 const formatPrice = (price: number) => `ETB ${price.toLocaleString('en-US')}`
 
@@ -212,7 +221,7 @@ const submitOrder = async () => {
           >
             <img
               :src="line.product.image"
-              :alt="line.product.name"
+              :alt="line.product.imageAlt"
               class="h-24 w-24 rounded-xl object-cover sm:h-28 sm:w-28"
               loading="lazy"
             >

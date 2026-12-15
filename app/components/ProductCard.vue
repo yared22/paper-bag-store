@@ -2,9 +2,13 @@
 import { ref } from 'vue'
 import type { Product } from '~/data/products'
 
-const props = defineProps<{
-  product: Product
-}>()
+const props = withDefaults(
+  defineProps<{
+    product: Product
+    headingLevel?: 'h2' | 'h3'
+  }>(),
+  { headingLevel: 'h3' }
+)
 
 const imageFailed = ref(false)
 const justAdded = ref(false)
@@ -31,7 +35,7 @@ const formatPrice = (price: number) => `ETB ${price.toLocaleString('en-US')}`
       <img
         v-if="!imageFailed"
         :src="product.image"
-        :alt="product.name"
+        :alt="product.imageAlt"
         loading="lazy"
         class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         @error="imageFailed = true"
@@ -65,9 +69,9 @@ const formatPrice = (price: number) => `ETB ${price.toLocaleString('en-US')}`
         </span>
       </div>
 
-      <h3 class="mt-1.5 font-serif text-lg font-semibold text-brand-brown">
+      <component :is="headingLevel" class="mt-1.5 font-serif text-lg font-semibold text-brand-brown">
         {{ product.name }}
-      </h3>
+      </component>
       <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-brand-brown/70">
         {{ product.description }}
       </p>

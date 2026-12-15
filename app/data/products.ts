@@ -11,6 +11,8 @@ export interface Product {
   price: number
   /** Path under /public, e.g. "/images/products/kraft-bag.jpg". */
   image: string
+  /** Descriptive alternative text for the product image. */
+  imageAlt: string
   category: string
   /** When false, the product is hidden from the public catalog. */
   available: boolean
@@ -29,6 +31,7 @@ export const products: Product[] = [
       'Classic natural kraft bag with a sturdy flat handle. A versatile, earth-friendly choice for retail and takeaway packaging.',
     price: 45,
     image: '/images/products/kraft-paper-bag.jpg',
+    imageAlt: 'Natural kraft paper bag with a flat handle',
     category: 'Kraft Bags',
     available: true,
     featured: true,
@@ -41,6 +44,7 @@ export const products: Product[] = [
       'Clean white laminated paper bag with rope handles — a polished look for boutique shops, gifts and events.',
     price: 55,
     image: '/images/products/white-paper-bag.jpg',
+    imageAlt: 'White laminated paper bag with rope handles',
     category: 'White Bags',
     available: true,
     featured: true,
@@ -53,6 +57,7 @@ export const products: Product[] = [
       'Roomy shopping bag designed for groceries and everyday purchases, with comfortable carry handles.',
     price: 60,
     image: '/images/products/shopping-paper-bag.jpg',
+    imageAlt: 'Roomy shopping paper bag with comfortable carry handles',
     category: 'Shopping Bags',
     available: true,
     featured: true,
@@ -65,6 +70,7 @@ export const products: Product[] = [
       'Elegant gift bag with ribbon handles, perfect for presents, celebrations and premium packaging.',
     price: 75,
     image: '/images/products/gift-paper-bag.jpg',
+    imageAlt: 'Elegant gift paper bag with ribbon handles',
     category: 'Gift Bags',
     available: true,
     featured: true,
@@ -77,6 +83,7 @@ export const products: Product[] = [
       'Extra-sturdy kraft bag with twisted rope handles, ideal for heavier goods and farmer-market style retail.',
     price: 50,
     image: '/images/products/rope-handle-bag.jpg',
+    imageAlt: 'Sturdy kraft paper bag with twisted rope handles',
     category: 'Kraft Bags',
     available: true,
     featured: false,
@@ -89,6 +96,7 @@ export const products: Product[] = [
       'Minimal white bag finished with wooden clip handles — a modern accent for boutique and craft packaging.',
     price: 65,
     image: '/images/products/clip-handle-white.jpg',
+    imageAlt: 'Minimal white paper bag with wooden clip handles',
     category: 'White Bags',
     available: true,
     featured: false,
@@ -101,6 +109,7 @@ export const products: Product[] = [
       'Large-capacity tote in natural paper, made for weekly markets, groceries and bulk purchases.',
     price: 80,
     image: '/images/products/market-tote.jpg',
+    imageAlt: 'Large-capacity natural paper market tote bag',
     category: 'Shopping Bags',
     available: true,
     featured: false,
@@ -113,6 +122,7 @@ export const products: Product[] = [
       'Small gift bag sized for jewelry, cosmetics and party favors.',
     price: 35,
     image: '/images/products/petite-gift-bag.jpg',
+    imageAlt: 'Small gift paper bag for jewelry, cosmetics and party favors',
     category: 'Gift Bags',
     available: false,
     featured: false,

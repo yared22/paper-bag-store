@@ -1,6 +1,14 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { usePageSeo } from '~/composables/usePageSeo';
 import { availableProducts, productCategories } from '~/data/products'
+
+usePageSeo({
+  title: 'Paper Bags & Food Packaging Products in Ethiopia | Brana',
+  description:
+    "Explore Brana's paper bags, shopping bags, gift bags and food packaging products in Ethiopia, including pizza and burger boxes. Contact us for custom printing and packaging options.",
+  path: '/products'
+})
 
 const searchQuery = ref('')
 const activeCategory = ref<string>('All Products')
@@ -89,7 +97,7 @@ const filteredProducts = computed(() => {
     </p>
 
     <div v-if="filteredProducts.length" class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      <ProductCard v-for="product in filteredProducts" :key="product.id" :product="product" />
+      <ProductCard v-for="product in filteredProducts" :key="product.id" :product="product" heading-level="h2" />
     </div>
 
     <div

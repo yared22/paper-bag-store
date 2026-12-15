@@ -1,6 +1,21 @@
 <script setup lang="ts">
+import { usePageSeo } from '~/composables/usePageSeo';
 import { HERO_IMAGE, featuredProducts } from '~/data/products'
 
+usePageSeo({
+  title: 'Brana Printing and Packaging | Paper Bags & Food Packaging in Ethiopia',
+  description:
+    'Brana Printing and Packaging is a supplier of paper bags, custom-branded packaging and food packaging in Addis Ababa, Ethiopia. Explore shopping and gift bags, pizza boxes and more.',
+  path: '/'
+})
+useHead({
+  meta: [
+    {
+      name: 'google-site-verification',
+      content: 'GctrCLfdADg615uMIZUu6nRF2e4iQIAj7H_ifdlF9Xk'
+    }
+  ]
+})
 const highlights = [
   {
     title: 'Quality Materials',
