@@ -1,5 +1,5 @@
-const SITE_URL = 'https://brana.pro.et'
-const SITE_NAME = 'Brana Printing and Packaging'
+import { SITE_NAME, SITE_URL } from '~/data/site'
+
 const DEFAULT_OG_IMAGE = `${SITE_URL}/images/hero.jpg`
 const DEFAULT_OG_IMAGE_ALT =
   'Brana Printing and Packaging paper bags and packaging products in Addis Ababa, Ethiopia'

@@ -1,13 +1,34 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { usePageSeo } from '~/composables/usePageSeo';
+import { useJsonLd } from '~/composables/useJsonLd'
 import { availableProducts, productCategories } from '~/data/products'
+import { ORGANIZATION_ID, SITE_URL, WEBSITE_ID } from '~/data/site'
+
+const title = 'Paper Bags & Food Packaging Products in Ethiopia | Brana'
+const description =
+  "Explore Brana's paper bags, shopping bags, gift bags and food packaging products in Ethiopia, including pizza and burger boxes. Contact us for custom printing and packaging options."
 
 usePageSeo({
-  title: 'Paper Bags & Food Packaging Products in Ethiopia | Brana',
-  description:
-    "Explore Brana's paper bags, shopping bags, gift bags and food packaging products in Ethiopia, including pizza and burger boxes. Contact us for custom printing and packaging options.",
+  title,
+  description,
   path: '/products'
+})
+
+useJsonLd({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${SITE_URL}/products#webpage`,
+      url: `${SITE_URL}/products`,
+      name: title,
+      description,
+      isPartOf: { '@id': WEBSITE_ID },
+      about: { '@id': ORGANIZATION_ID },
+      inLanguage: 'en'
+    }
+  ]
 })
 
 const searchQuery = ref('')

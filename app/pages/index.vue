@@ -1,18 +1,47 @@
 <script setup lang="ts">
 import { usePageSeo } from '~/composables/usePageSeo';
+import { useJsonLd } from '~/composables/useJsonLd'
 import { HERO_IMAGE, featuredProducts } from '~/data/products'
+import {
+  ORGANIZATION_ID,
+  SITE_URL,
+  WEBSITE_ID,
+  organizationSchema,
+  websiteSchema
+} from '~/data/site'
+
+const title = 'Brana Printing and Packaging | Paper Bags & Food Packaging in Ethiopia'
+const description =
+  'Brana Printing and Packaging is a supplier of paper bags, custom-branded packaging and food packaging in Addis Ababa, Ethiopia. Explore shopping and gift bags, pizza boxes and more.'
 
 usePageSeo({
-  title: 'Brana Printing and Packaging | Paper Bags & Food Packaging in Ethiopia',
-  description:
-    'Brana Printing and Packaging is a supplier of paper bags, custom-branded packaging and food packaging in Addis Ababa, Ethiopia. Explore shopping and gift bags, pizza boxes and more.',
+  title,
+  description,
   path: '/'
+})
+
+useJsonLd({
+  '@context': 'https://schema.org',
+  '@graph': [
+    organizationSchema,
+    websiteSchema,
+    {
+      '@type': 'WebPage',
+      '@id': `${SITE_URL}/#webpage`,
+      url: `${SITE_URL}/`,
+      name: title,
+      description,
+      isPartOf: { '@id': WEBSITE_ID },
+      about: { '@id': ORGANIZATION_ID },
+      inLanguage: 'en'
+    }
+  ]
 })
 useHead({
   meta: [
     {
       name: 'google-site-verification',
-      content: 'GctrCLfdADg615uMIZUu6nRF2e4iQIAj7H_ifdlF9Xk'
+      content: 'TFpSnTPARaLmTu7hntqLGQIhSrsnHKhPKC0gK5KwA4Y'
     }
   ]
 })
