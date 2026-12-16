@@ -32,6 +32,7 @@ export const websiteSchema = {
   '@type': 'WebSite',
   '@id': WEBSITE_ID,
   name: SITE_NAME,
+  alternateName: 'Brana',
   url: `${SITE_URL}/`,
   publisher: {
     '@id': ORGANIZATION_ID

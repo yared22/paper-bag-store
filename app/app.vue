@@ -4,7 +4,9 @@ useHead({
     lang: 'en'
   },
   link: [
-    { rel: 'icon', type: 'image/svg+xml', href: '/brana-logo-circle.svg' }
+    { rel: 'icon', type: 'image/png', href: '/favicon.png', sizes: '96x96' },
+    { rel: 'icon', type: 'image/svg+xml', href: '/brana-logo-circle.svg' },
+    { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }
   ]
 })
 </script>
