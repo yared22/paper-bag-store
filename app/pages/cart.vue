@@ -150,28 +150,28 @@ const submitOrder = async () => {
     </div>
 
     <!-- Loading skeleton while cart hydrates from localStorage -->
-    <div v-if="!hydrated" class="mt-10 grid gap-8 lg:grid-cols-3" aria-hidden="true">
-      <div class="space-y-4 lg:col-span-2">
-        <div
-          v-for="n in 2"
-          :key="n"
-          class="flex gap-4 rounded-2xl border border-brand-brown/10 bg-white p-4 shadow-card sm:gap-6 sm:p-5"
-        >
-          <div class="h-24 w-24 shrink-0 animate-pulse rounded-xl bg-cream-beige sm:h-28 sm:w-28" />
-          <div class="flex flex-1 flex-col justify-between gap-4">
-            <div class="space-y-2">
-              <div class="h-5 w-2/3 animate-pulse rounded-full bg-cream-beige" />
-              <div class="h-3 w-1/3 animate-pulse rounded-full bg-cream-beige" />
-              <div class="h-4 w-1/4 animate-pulse rounded-full bg-cream-beige" />
-            </div>
-            <div class="flex items-center justify-between">
-              <div class="h-9 w-32 animate-pulse rounded-full bg-cream-beige" />
-              <div class="h-5 w-20 animate-pulse rounded-full bg-cream-beige" />
+    <div v-if="!hydrated" class="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_26rem] xl:grid-cols-[minmax(0,1fr)_38rem]" aria-hidden="true">
+      <div class="space-y-6">
+        <div class="space-y-4">
+          <div
+            v-for="n in 2"
+            :key="n"
+            class="flex gap-4 rounded-2xl border border-brand-brown/10 bg-white p-4 shadow-card sm:gap-6 sm:p-5"
+          >
+            <div class="h-24 w-24 shrink-0 animate-pulse rounded-xl bg-cream-beige sm:h-28 sm:w-28 xl:h-32 xl:w-32" />
+            <div class="flex flex-1 flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="h-5 w-2/3 animate-pulse rounded-full bg-cream-beige" />
+                <div class="h-3 w-1/3 animate-pulse rounded-full bg-cream-beige" />
+                <div class="h-4 w-1/4 animate-pulse rounded-full bg-cream-beige" />
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="h-9 w-32 animate-pulse rounded-full bg-cream-beige" />
+                <div class="h-5 w-20 animate-pulse rounded-full bg-cream-beige" />
+              </div>
             </div>
           </div>
         </div>
-      </div>
-      <div class="space-y-6">
         <div class="rounded-2xl border border-brand-brown/10 bg-white p-6 shadow-card">
           <div class="h-6 w-32 animate-pulse rounded-full bg-cream-beige" />
           <div class="mt-5 space-y-3">
@@ -179,6 +179,15 @@ const submitOrder = async () => {
             <div class="h-4 w-full animate-pulse rounded-full bg-cream-beige" />
             <div class="h-5 w-full animate-pulse rounded-full bg-cream-beige" />
           </div>
+        </div>
+      </div>
+      <div class="space-y-4 rounded-2xl border border-brand-brown/10 bg-white p-6 shadow-card">
+        <div class="h-6 w-32 animate-pulse rounded-full bg-cream-beige" />
+        <div class="h-4 w-2/3 animate-pulse rounded-full bg-cream-beige" />
+        <div class="space-y-3 pt-2">
+          <div class="h-10 w-full animate-pulse rounded-xl bg-cream-beige" />
+          <div class="h-10 w-full animate-pulse rounded-xl bg-cream-beige" />
+          <div class="h-11 w-full animate-pulse rounded-full bg-cream-beige" />
         </div>
       </div>
     </div>
@@ -206,9 +215,10 @@ const submitOrder = async () => {
       </NuxtLink>
     </div>
 
-    <div v-else class="mt-10 grid gap-8 lg:grid-cols-3" aria-label="Cart contents">
+    <div v-else class="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_26rem] xl:grid-cols-[minmax(0,1fr)_38rem]" aria-label="Cart contents">
+      <div class="space-y-6">
       <!-- Cart items -->
-      <ul class="space-y-4 lg:col-span-2" aria-label="Cart items">
+      <ul class="space-y-4" aria-label="Cart items">
         <li
           v-for="line in lines"
           :key="line.product.id"
@@ -222,7 +232,7 @@ const submitOrder = async () => {
             <img
               :src="line.product.image"
               :alt="line.product.imageAlt"
-              class="h-24 w-24 rounded-xl object-cover sm:h-28 sm:w-28"
+              class="h-24 w-24 rounded-xl object-cover sm:h-28 sm:w-28 xl:h-32 xl:w-32"
               loading="lazy"
             >
           </NuxtLink>
@@ -299,60 +309,80 @@ const submitOrder = async () => {
         </li>
       </ul>
 
-      <!-- Summary + customer details -->
-      <div class="space-y-6">
-      <aside class="rounded-2xl border border-brand-brown/10 bg-white p-6 shadow-card">
-        <h2 class="font-serif text-xl font-semibold text-brand-dark">Order Summary</h2>
+      <NuxtLink
+        v-if="lines.length < 3"
+        to="/products"
+        class="flex items-center justify-center gap-3 rounded-2xl border border-dashed border-brand-brown/25 bg-white/60 px-6 py-5 transition-colors hover:border-brand-olive hover:bg-white"
+      >
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cream-beige text-brand-brown">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4" aria-hidden="true">
+            <path stroke-linecap="round" d="M12 5v14M5 12h14" />
+          </svg>
+        </span>
+        <span class="text-left">
+          <span class="block text-sm font-semibold text-brand-brown">Add another product</span>
+          <span class="block text-xs text-brand-brown/60">Browse the collection to complete your order</span>
+        </span>
+      </NuxtLink>
+      </div>
 
-        <dl class="mt-5 space-y-3 text-sm">
-          <div class="flex justify-between text-brand-brown/80">
-            <dt>Items</dt>
-            <dd class="font-medium text-brand-dark">{{ totalQuantity }}</dd>
-          </div>
-          <div class="flex justify-between text-brand-brown/80">
-            <dt>Subtotal</dt>
-            <dd class="font-medium text-brand-dark">{{ formatPrice(subtotal) }}</dd>
-          </div>
-          <div class="flex justify-between border-t border-brand-brown/10 pt-3 text-base font-semibold text-brand-dark">
-            <dt>Total</dt>
-            <dd>{{ formatPrice(subtotal) }}</dd>
-          </div>
-        </dl>
+      <!-- Order summary + customer details -->
+      <section class="self-start rounded-2xl border border-brand-brown/20 bg-white shadow-card lg:sticky lg:top-24" aria-labelledby="customer-details-heading">
+        <div class="flex flex-col xl:flex-row">
+        <div class="p-6 xl:flex xl:w-1/2 xl:flex-col">
+          <h2 class="font-serif text-xl font-semibold text-brand-dark">Order Summary</h2>
 
-        <p class="mt-4 text-xs leading-relaxed text-brand-brown/60">
-          Prices are shown in Ethiopian Birr (ETB). Shipping and customization
-          will be confirmed when you place your order.
-        </p>
+          <dl class="mt-5 space-y-3 text-sm">
+            <div class="flex justify-between text-brand-brown/80">
+              <dt>Items</dt>
+              <dd class="font-medium text-brand-dark">{{ totalQuantity }}</dd>
+            </div>
+            <div class="flex justify-between text-brand-brown/80">
+              <dt>Subtotal</dt>
+              <dd class="font-medium text-brand-dark">{{ formatPrice(subtotal) }}</dd>
+            </div>
+            <div class="flex justify-between border-t border-brand-brown/10 pt-3 text-base font-semibold text-brand-dark">
+              <dt>Total</dt>
+              <dd>{{ formatPrice(subtotal) }}</dd>
+            </div>
+          </dl>
 
-        <div class="mt-6 space-y-3">
-          <NuxtLink
-            to="/products"
-            class="block rounded-full border border-brand-brown/30 py-2.5 text-center text-sm font-semibold text-brand-brown transition-colors hover:border-brand-brown"
-          >
-            Continue Shopping
-          </NuxtLink>
-          <button
-            type="button"
-            class="w-full rounded-full py-2.5 text-sm font-semibold transition-colors"
-            :class="
-              confirmClear
-                ? 'bg-red-800 text-white'
-                : 'bg-brand-brown text-cream hover:bg-brand-dark'
-            "
-            @click="handleClearCart"
-          >
-            {{ confirmClear ? 'Tap again to confirm' : 'Clear Cart' }}
-          </button>
+          <p class="mt-4 text-xs leading-relaxed text-brand-brown/60">
+            Prices are shown in Ethiopian Birr (ETB). Shipping and customization
+            will be confirmed when you place your order.
+          </p>
+
+          <div class="mt-6 space-y-3 xl:mt-auto xl:pt-6">
+            <NuxtLink
+              to="/products"
+              class="block rounded-full border border-brand-brown/30 py-2.5 text-center text-sm font-semibold text-brand-brown transition-colors hover:border-brand-brown"
+            >
+              Continue Shopping
+            </NuxtLink>
+            <button
+              type="button"
+              class="flex w-full items-center justify-center gap-1.5 rounded-full border border-brand-brown/25 bg-cream-beige/70 py-2.5 text-sm font-semibold text-brand-brown transition-colors"
+              :class="
+                confirmClear
+                  ? 'border-red-800 bg-red-800 text-white'
+                  : 'hover:border-red-800/50 hover:bg-red-800/10 hover:text-red-800'
+              "
+              @click="handleClearCart"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-10.348 0c.34-.059.68-.114 1.022-.165m-5.128 3.21l.888 10.936a2 2 0 001.986 1.864h7.664a2 2 0 001.986-1.864l.888-10.936M6.75 6.75V4.5A2.25 2.25 0 019 2.25h6a2.25 2.25 0 012.25 2.25v2.25" />
+              </svg>
+              {{ confirmClear ? 'Tap again to confirm' : 'Clear cart' }}
+            </button>
+          </div>
         </div>
-      </aside>
 
-      <!-- Customer details + submit -->
-      <section class="rounded-2xl border border-brand-brown/10 bg-white p-6 shadow-card" aria-labelledby="customer-details-heading">
+        <div class="border-t border-brand-brown/30 p-6 xl:w-1/2 xl:border-l xl:border-t-0">
         <h2 id="customer-details-heading" class="font-serif text-xl font-semibold text-brand-dark">
-          Your Details
+          Final Step
         </h2>
         <p class="mt-1 text-sm text-brand-brown/60">
-          We'll send your order straight to the seller on Telegram.
+          We'll receive your order and get back to you shortly.
         </p>
 
         <form class="mt-5 space-y-4" novalidate @submit.prevent="submitOrder">
@@ -427,11 +457,12 @@ const submitOrder = async () => {
               <path stroke-linecap="round" stroke-linejoin="round" d="m22 2-7 20-4-9-9-4 20-7Z" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M22 2 11 13" />
             </svg>
-            {{ submitting ? 'Sending…' : 'Send to Seller' }}
+            {{ submitting ? 'Placing order…' : 'Place Order' }}
           </button>
         </form>
+        </div>
+        </div>
       </section>
-      </div>
     </div>
   </div>
 </template>
