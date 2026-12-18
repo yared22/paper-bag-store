@@ -1,5 +1,7 @@
 export const SITE_URL = 'https://brana.pro.et'
-export const SITE_NAME = 'Brana Printing and Packaging'
+export const SITE_NAME = 'Brana'
+export const ORGANIZATION_NAME = 'Brana Printing and Packaging'
+export const WEBSITE_ALTERNATE_NAME = ORGANIZATION_NAME
 export const SITE_LOGO_URL = `${SITE_URL}/brana-logo-circle.svg`
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`
@@ -8,7 +10,7 @@ export const WEBSITE_ID = `${SITE_URL}/#website`
 export const organizationSchema = {
   '@type': 'Organization',
   '@id': ORGANIZATION_ID,
-  name: SITE_NAME,
+  name: ORGANIZATION_NAME,
   url: `${SITE_URL}/`,
   logo: {
     '@type': 'ImageObject',
@@ -32,7 +34,7 @@ export const websiteSchema = {
   '@type': 'WebSite',
   '@id': WEBSITE_ID,
   name: SITE_NAME,
-  alternateName: 'Brana',
+  alternateName: WEBSITE_ALTERNATE_NAME,
   url: `${SITE_URL}/`,
   publisher: {
     '@id': ORGANIZATION_ID
